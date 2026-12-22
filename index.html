@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>’27년 강북지역단 신인도입 마일리지 계산기</title>
+<meta name="description" content="신인의 위촉월과 실적만 고르면 쌓이는 마일리지와 여행 상품권을 바로 확인할 수 있어요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="’27년 강북지역단 신인도입 마일리지 계산기">
+<meta property="og:description" content="신인의 위촉월과 실적만 고르면 쌓이는 마일리지와 여행 상품권을 바로 확인할 수 있어요.">
+<meta property="og:url" content="https://jangseopkim-sys.github.io/">
+<meta property="og:image" content="https://jangseopkim-sys.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="’27년 강북지역단 신인도입 마일리지 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#1b2c63">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--navy:#1b2c63;--or:#ffa32b;--bg:#fff;--ink:#141c3a;--soft:#4a5272;--line:#8089ab;--zone:#e6ecfa;--pick:#1b2c63;--pickt:#fff;--hot:#b84a00;--red:#d10000}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1530;--ink:#f3f5ff;--soft:#c3cae6;--line:#7480ad;--zone:#1a2550;--pick:#ffb04a;--pickt:#141c3a;--hot:#ffb04a;--red:#ff8080}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1530;--ink:#f3f5ff;--soft:#c3cae6;--line:#7480ad;--zone:#1a2550;--pick:#ffb04a;--pickt:#141c3a;--hot:#ffb04a;--red:#ff8080}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 20px/1.5 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3,p{margin:0}h2{font-size:28px;line-height:1.25;font-weight:900}
+.in{max-width:760px;margin:auto;padding:0 16px}
+header{background:var(--navy);color:#fff;padding:20px 0 26px}
+h1{font-size:23px;line-height:1.3;font-weight:700}
+.sum{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.sum b{font-size:88px;line-height:1.05;font-weight:900;font-variant-numeric:tabular-nums}.sum span{font-size:26px;font-weight:700}
+#won{font-size:32px;line-height:1.25;font-weight:900;color:var(--or)}#next{font-size:22px;font-weight:700;margin-top:2px}
+.track{position:relative;margin:46px 0 10px}
+.bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.bars i{font-style:normal}
+.bars i{height:16px;border-radius:8px;background:#4c5d98;overflow:hidden}.bars u{display:block;height:100%;width:0;background:var(--or);transition:width .4s}
+#plane{position:absolute;top:-40px;left:0;width:40px;height:40px;margin-left:-20px;transition:left .4s;fill:#fff}
+.prize{font-size:23px;font-weight:900;margin-top:20px;padding-bottom:8px;border-bottom:3px solid #fff}
+.goals>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #6577b3;line-height:1.3;font-size:19px;font-weight:700}
+.goals>div:last-child{border-bottom:0;padding-bottom:0}.goals b{font-size:25px;font-weight:900;white-space:nowrap}
+.goals .on{color:var(--or)}.goals em{flex:none;font-style:normal;font-weight:900;font-size:21px}
+.use{margin-top:26px;background:var(--zone);border-radius:14px;padding:16px 18px}.use h2{font-size:24px}.use ul{margin:8px 0 0;padding-left:22px}.use li{margin-top:6px}
+section{padding:30px 0 6px}
+button,select{font:inherit;color:inherit;border-radius:14px;cursor:pointer;touch-action:manipulation}
+button{border:2px solid var(--line);background:var(--bg);min-height:64px;padding:8px 10px;font-weight:700;line-height:1.25}
+:focus-visible{outline:4px solid var(--or);outline-offset:2px}
+button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--pickt)}
+button[aria-pressed]{position:relative}button[aria-pressed=true]::before{content:"✓";position:absolute;top:-10px;left:-8px;width:28px;height:28px;border-radius:50%;background:var(--or);color:#141c3a;border:2px solid var(--bg);font-size:17px;line-height:24px;font-weight:900}
+.card{border:2px solid var(--line);border-radius:18px;margin-top:16px;overflow:hidden;scroll-margin-top:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--zone);padding:12px 16px}
+.top h3{font-size:25px;font-weight:900;line-height:1.3}.top p{font-size:19px;color:var(--soft)}
+.top strong{font-size:38px;font-weight:900;color:var(--hot);line-height:1;white-space:nowrap}
+.acts{display:grid;grid-template-columns:2fr 1fr;gap:10px;padding:12px 16px}
+.q{padding:18px 16px 0}.q>p{font-size:23px;font-weight:700;margin-bottom:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3 button{font-size:24px}.g2 em{display:block;font-style:normal;font-weight:500;font-size:19px}
+.top strong,.how b,dd{flex:none}.wide{width:100%}.vary{margin-top:12px;font-size:20px}
+.row{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px;margin-top:10px}.row label{font-weight:700;font-size:22px;line-height:1.2}.row small{display:block;font-size:17px;font-weight:500;color:var(--soft)}
+select{-webkit-appearance:none;appearance:none;width:100%;height:64px;border:2px solid var(--line);background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 17px center/9px 9px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 8px center/9px 9px no-repeat,var(--bg);padding:0 28px 0 8px;font-weight:700}
+.how{margin:18px 16px 0;padding-top:14px;border-top:2px solid var(--zone)}.how div{display:flex;justify-content:space-between;gap:10px}.how b{white-space:nowrap}
+.tip{color:var(--hot);font-weight:700;margin-top:8px}
+.go{background:var(--navy);color:#fff;border-color:var(--navy);font-size:23px;min-height:72px}
+:root[data-theme=dark] .go{border-color:#7786bd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .go{border-color:#7786bd}}
+#zero{margin-top:12px}
+#add{margin-top:16px;background:var(--or);border-color:var(--or);color:#141c3a;font-size:25px;min-height:76px}
+.lead{margin-top:8px;font-size:min(20px,5.1vw);line-height:1.6}.lead span:first-child{font-size:min(20px,4.6vw)}.lead span{display:block}.lead strong{font-weight:900;font-size:1.1em;color:var(--red)}
+.lead mark{background:var(--or);color:#141c3a;font-weight:900;font-size:1.15em;padding:3px 8px;border-radius:6px}.lead span:last-child{margin-top:6px}
+.ex .red{font-weight:900;color:var(--red)}
+.ex{display:grid;gap:12px;margin-top:14px}.ex button{text-align:left;padding:14px 16px;font-weight:500;line-height:1.4}.ex span{display:block}.ex strong{white-space:nowrap}.ex b{font-size:30px;font-weight:900;color:var(--hot);margin-right:8px}.ex button{border-width:3px;border-color:var(--or)}.ex button:active{background:var(--zone)}.ex .tap{margin-top:12px;background:var(--or);color:#141c3a;border-radius:10px;padding:10px;text-align:center;font-size:22px;font-weight:900}.ex .who{font-size:24px;font-weight:900}
+.zone{background:var(--zone);margin-top:34px;padding:30px 0}
+dl{margin:14px 0 0}dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}dt{font-weight:500}dd{margin:0;font-weight:900;white-space:nowrap}
+.zone h3{font-size:23px;margin-top:22px}.zone ul{padding-left:24px;margin:10px 0 0}.zone li{margin-top:8px}
+#undo{position:fixed;left:16px;right:16px;bottom:104px;max-width:728px;margin:auto;background:#141c3a;color:#fff;border:2px solid #fff;border-radius:16px;padding:10px 12px 10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#undo:has(+#foot[hidden]){bottom:12px}#undo button{flex:none;background:#fff;color:#141c3a;white-space:nowrap}
+#foot{position:fixed;left:0;right:0;bottom:0;background:var(--navy);color:#fff;border-top:4px solid var(--or);padding:10px 0 14px}
+#foot .in{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:21px;line-height:1.3}#foot b{font-size:36px;font-weight:900;margin-right:4px}#foot span{flex:none}#foot span:last-child{flex:0 1 auto;color:var(--or);text-align:right}
+[hidden]{display:none!important}
+@media(max-width:350px){.sum b{font-size:72px}.goals b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header id="hero"><div class="in">
+<h1>’27년 강북지역단 신인도입 마일리지 계산기</h1>
+<div class="sum"><b id="tot">0</b><span>마일리지</span></div>
+<p id="won"></p><p id="next"></p>
+<div class="track"><svg id="plane" viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.500z"/></svg><div class="bars" id="bars"><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i></div></div>
+<h2 class="prize">구간별 시상금</h2>
+<div class="goals" id="goals"></div>
+</div></header>
+<main class="in">
+<div class="use"><h2>이용방법</h2><ul>
+<li><b>신인 넣기</b> 버튼을 누르고 위촉월, 경력, 실적을 고르세요.</li>
+<li>쌓인 마일리지와 상품권은 화면에 바로 나옵니다.</li>
+<li>빨리 보시려면 <b>2번 추천 플랜</b>을 누르세요.</li>
+</ul></div>
+<section><h2>1. 신인을 넣어 보세요</h2><p>버튼을 누르면 마일리지가 바로 바뀝니다.</p>
+<div id="list"></div>
+<button id="add" class="wide">+ 신인 넣기</button>
+<button id="zero" class="wide" hidden>모두 지우고 0부터 다시</button>
+</section>
+<section><h2>2. 얼마를 받고 싶으세요?</h2><p class="lead"><span>가장 적은 인원으로 도달하는 추천 플랜입니다.</span><span><strong>무경력 신인</strong>이</span><span><strong>매월 환산 60만원</strong> 이상 하는 기준입니다.</span><span><mark>누르면 그대로 채워집니다.</mark></span></p><div class="ex" id="ex"></div></section>
+</main>
+<div class="zone"><div class="in"><h2>3. 마일리지 쌓는 방법</h2><div id="rules"></div></div></div>
+<div id="undo" role="status" hidden><span></span><button id="back">되돌리기</button></div>
+<div id="foot" hidden><div class="in"><span><b id="ftot"></b>마일리지</span><span id="fwon"></span></div></div>
+<script>{
+// ===== 시책 기준: 바뀌면 여기만 고치면 됩니다 =====
+const JOIN=15, JOIN_TEXT='첫 달에 환산 60만원 이상 하고 퍼스티 10일 이상 나오면';
+const BONUS=6, LAST=6;
+const LV=[['100만원 이상',6],['80만원 이상',5],['60만원 이상',4],['40만원 이상',3],['40만원 미만',1],['실적 없음',-2]];
+const BONUS_LV=2; // LV의 이 순서(60만원 이상)까지 천만인센티브 인정
+const GOALS=[[100,100,0],[150,250,2],[200,400,4],[250,550,8]]; // [마일리지, 상품권(만원), 라운지 이용권(매)]
+const EX=[[1,2,3],[1,1,2,3],[1,1,1,1,2],[1,1,1,2,2,3,3]]; // 추천 플랜: 신인별 위촉월 (GOALS와 같은 순서)
+// ================================================
+const $=i=>document.getElementById(i),KEY='mileage-sim-1',sg=n=>n<0?'−'+-n:'+'+n;
+const prize=g=>`${g[1]}만원${g[2]?` +\u00a0라운지\u00a0이용권\u00a0${g[2]}매`:''}`;
+let list=[],open=null,uid=1,saved=null,timer;
+const mk=(m=1)=>({id:uid++,m,exp:false,all:2,by:{},vary:false});
+const lv=(r,k)=>r.vary?(r.by[k]??r.all):r.all;
+const months=r=>Array.from({length:LAST-r.m},(_,i)=>r.m+1+i);
+function calc(r){const a=months(r).map(k=>lv(r,k)),act=a.reduce((s,x)=>s+LV[x][1],0);
+ const can=!r.exp&&a.length>=3,bonus=can&&a.slice(0,3).every(x=>x<=BONUS_LV)?BONUS:0;return{act,can,bonus,sum:JOIN+act+bonus}}
+const btn=(id,on,html)=>`<button id="${id}" aria-pressed="${on}">${html}</button>`;
+function card(r,i){const c=calc(r),p='r'+r.id+'-',ms=months(r),o=open===r.id;
+ const what=!ms.length?'첫 달만 인정':r.vary?'달마다 다름':LV[r.all][0];
+ return `<article class="card" id="c${r.id}"><div class="top"><div><h3>신인 ${i+1}</h3><p>${r.m}월 위촉 · ${r.exp?'유경력':'무경력'} · ${what}</p></div><strong>${c.sum}</strong></div>`+(o?`
+ <div class="q"><p>몇 월에 위촉하나요?</p><div class="g3">${[1,2,3,4,5,6].map(k=>btn(p+'m-'+k,r.m===k,k+'월')).join('')}</div></div>
+ <div class="q"><p>보험 경력이 있나요?</p><div class="g2">${btn(p+'e-0',!r.exp,'없어요')}${btn(p+'e-1',r.exp,'있어요')}</div></div>
+ ${ms.length?`<div class="q"><p>둘째 달부터 매월 실적은?<br><span style="font-size:19px;font-weight:500">환산실적 기준</span></p>${r.vary?ms.map((k,j)=>`<div class="row"><label for="${p}s-${k}">${k}월<small>${j+2}차월</small></label><select id="${p}s-${k}">${LV.map((l,x)=>`<option value="${x}"${lv(r,k)===x?' selected':''}>${l[0]} (${sg(l[1])})</option>`).join('')}</select></div>`).join(''):`<div class="g2">${LV.map((l,x)=>btn(p+'a-'+x,r.all===x,`${l[0]}<em>한 달에 ${sg(l[1])}</em>`)).join('')}</div>`}
+ <button class="wide vary" id="${p}v">${r.vary?'매월 똑같이 고르기':'달마다 다르게 고르기'}</button></div>`:`<div class="q"><p>6월 위촉은 첫 달 ${JOIN}만 쌓입니다.</p></div>`}
+ <div class="how"><div><span>첫 달 위촉</span><b>+${JOIN}</b></div>${ms.length?`<div><span>매월 활동 (${ms.length}달)</span><b>${sg(c.act)}</b></div>`:''}<div><span>천만인센티브</span><b>+${c.bonus}</b></div>
+ ${c.bonus?'':`<p class="tip">${r.exp?'천만인센티브는 무경력 신인만 받습니다.':c.can?`${r.m+1}월부터 ${r.m+3}월까지 모두 60만원 이상이면 ${BONUS}을 더 받습니다.`:'천만인센티브는 1~3월에 위촉해야 받을 수 있습니다.'}</p>`}</div>
+ <div class="acts"><button class="go" id="${p}ok">저장하기</button><button id="${p}del">지우기</button></div>`:`
+ <div class="acts"><button id="${p}open">고치기</button><button id="${p}del">지우기</button></div>`)+'</article>'}
+// only: 월별 실적 선택 시 그 신인의 숫자만 바꾼다. 선택 상자를 새로 그리거나 다시 포커스하면 휴대폰에서 선택창이 또 뜬다.
+function draw(only){const a=document.activeElement,f=a?.tagName==='BUTTON'&&a.id;
+ if(only){const t=document.createElement('template');t.innerHTML=card(only,list.indexOf(only));for(const q of['.top','.how'])$('c'+only.id).querySelector(q).replaceWith(t.content.querySelector(q))}
+ else{$('list').innerHTML=list.map(card).join('');if(f)$(f)?.focus({preventScroll:true})}
+ const t=list.reduce((s,r)=>s+calc(r).sum,0),got=GOALS.filter(g=>t>=g[0]).pop(),nx=GOALS.find(g=>t<g[0]);
+ $('tot').textContent=$('ftot').textContent=t;
+ $('won').textContent=got?`여행 상품권 ${prize(got)}`:'아직 상품권이 없어요';
+ $('fwon').textContent=got?`상품권 ${prize(got).replace('\u00a0이용권','')}`:`${GOALS[0][0]-t} 더 모으면 상품권`;
+ $('next').textContent=nx?`${nx[0]-t}마일리지 더 모으면 ${prize(nx)}`:'가장 큰 시상을 받습니다';
+ let pos=0;[...$('bars').children].forEach((b,i)=>{const lo=i?GOALS[i-1][0]:0,x=Math.max(0,Math.min(1,(t-lo)/(GOALS[i][0]-lo)));b.firstChild.style.width=x*100+'%';pos+=x/GOALS.length});
+ $('plane').style.left=`clamp(20px,${pos*100}%,calc(100% - 20px))`;
+ $('goals').innerHTML=GOALS.map(g=>`<div class="${g===got?'on':''}"><div class="t"><p><b>${g[1]}만원</b>${g[2]?` + 라운지 이용권 ${g[2]}매`:''}</p><p>${g[0]}마일리지 이상</p></div>${g===got?'<em>달성</em>':''}</div>`).join('');
+ $('add').hidden=list.length>=30;$('add').textContent=list.length?'+ 신인 한 명 더 넣기':'+ 신인 넣기';$('zero').hidden=!list.length;
+ try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}}
+const state=()=>({v:2,list,open,uid});
+const show=id=>$('c'+id)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+function keep(msg){saved=JSON.stringify(state());$('undo').firstChild.textContent=msg;$('undo').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('undo').hidden=true,12000)}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const[a,k,v]=b.id.split('-'),r=list.find(x=>'r'+x.id===a);if(!r)return;
+ if(k==='m')r.m=+v;if(k==='e')r.exp=v==='1';if(k==='a')r.all=+v;
+ if(k==='v'){r.vary=!r.vary;r.by={}}
+ if(k==='del'){keep(`신인 ${list.indexOf(r)+1}을 지웠습니다`);list=list.filter(x=>x!==r)}
+ if(k==='open')open=r.id;if(k==='ok')open=null;
+ draw();if(k==='open'||k==='ok')show(r.id)});
+$('list').addEventListener('change',e=>{const[a,,k]=e.target.id.split('-'),r=list.find(x=>'r'+x.id===a);if(r){r.by[k]=+e.target.value;draw(r)}});
+$('add').onclick=()=>{const r=mk();list.push(r);open=r.id;draw();show(r.id)};
+$('zero').onclick=()=>{keep('모두 지웠습니다');list=[];open=null;draw();scrollTo({top:0,behavior:'smooth'})};
+$('back').onclick=()=>{({list,open,uid}=JSON.parse(saved));$('undo').hidden=true;draw()};
+$('ex').innerHTML=EX.map((x,i)=>{const n=[1,2,3,4,5,6].map(m=>[m,x.filter(y=>y===m).length]).filter(y=>y[1]);const g=GOALS[i],sum=x.reduce((t,m)=>t+calc({m,exp:false,all:BONUS_LV}).sum,0);return`<button id="ex-${i}"><b>${g[1]}만원</b>${g[2]?`<strong>+ 라운지 이용권 ${g[2]}매</strong>`:''}<span class="who">신인 ${x.length}명</span><span>${n.map(y=>`${y[0]}월 ${y[1]}명`).join(', ')} 위촉</span><span>모두 ${sum}마일리지<strong class="red">(${g[0]}마일 이상)</strong></span><span class="tap">이 플랜 누르기 &#9654;&#xFE0E;</span></button>`}).join('');
+$('ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;keep('추천 플랜으로 바꿨습니다');list=EX[+b.id.slice(3)].map(m=>mk(m));open=null;draw();scrollTo({top:0,behavior:'smooth'})};
+$('rules').innerHTML=`<h3>첫 달 위촉</h3><dl><div><dt>${JOIN_TEXT}</dt><dd>+${JOIN}</dd></div></dl><h3>둘째 달부터 여섯째 달까지 매월</h3><dl>${LV.map(l=>`<div><dt>${l[0]}</dt><dd>${sg(l[1])}</dd></div>`).join('')}</dl><h3>천만인센티브</h3><dl><div><dt>무경력 신인이 2~4차월 연속 60만원 이상</dt><dd>+${BONUS}</dd></div></dl><h3>꼭 알아 두세요</h3><ul><li>모든 신인이 첫 달 ${JOIN}을 받는 것으로 계산합니다.</li><li>2027년 1~6월 위촉과 실적만 인정되고, 상품권은 7월에 정산해 지급합니다.</li><li>신분전환자와 당사 1년 이내 재위촉자는 제외됩니다.</li><li>지역단 도입한도 초과 시 이월 지급될 수 있습니다.</li></ul>`;
+new IntersectionObserver(e=>$('foot').hidden=e[0].isIntersecting).observe($('goals'));
+function start(d){let s=d;if(!s?.list)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ // 이전 판에서 손대지 않은 첫 예시(41)만 저장돼 있으면 0으로 시작
+ const o=s?.list?.[0],old=!s?.v&&s?.list?.length===1&&s.uid===2&&s.open===1&&o.m===1&&!o.exp&&o.all===2&&!o.vary;
+ if(Array.isArray(s?.list)&&!old)({list,open,uid}=s);draw()}
+const h=window.claude?.hot;h?.snapshot?.(state);h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
